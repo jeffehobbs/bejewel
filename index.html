@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B1030">
+<title>bejewel — a Bejeweled-style puzzle</title>
+<meta name="description" content="bejewel: a bright arcade match-3 puzzle inspired by Bejeweled 3. Swap gems, spark cascades, forge Flame, Star, Hyper Cube and Supernova gems. Classic and 60-second Arcade modes. Plays offline as a PWA.">
+<link rel="manifest" href="./manifest.webmanifest?v=20261206s">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="bejewel">
+<meta property="og:title" content="bejewel — a Bejeweled-style puzzle">
+<meta property="og:description" content="Bright arcade match-3: swap gems, spark cascades, forge Flame, Star, Hyper Cube and Supernova gems. Classic + 60-second Arcade modes. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeffehobbs.github.io/bejewel/">
+<meta property="og:image" content="https://jeffehobbs.github.io/bejewel/og-image.jpg?v=20261206s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="bejewel title screen with glowing gem board">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="bejewel — a Bejeweled-style puzzle">
+<meta name="twitter:description" content="Bright arcade match-3: cascades, Flame/Star/Hyper Cube/Supernova gems, Classic + Arcade modes. Works offline.">
+<meta name="twitter:image" content="https://jeffehobbs.github.io/bejewel/og-image.jpg?v=20261206s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./favicon.png?v=20261206s">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261206s">
+<link rel="stylesheet" href="./style.css?v=20261206s">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-box">
+      <div class="hud-label">SCORE</div>
+      <div id="score">0</div>
+    </div>
+    <div id="hud-mid">
+      <div id="mode-label">CLASSIC</div>
+      <div id="timer-wrap" class="hidden">
+        <div id="timer-bar"></div>
+        <div id="timer-text">60</div>
+      </div>
+    </div>
+    <div class="hud-box right">
+      <div class="hud-label">BEST</div>
+      <div id="best">0</div>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="game"></canvas>
+  </main>
+  <footer id="controls">
+    <button id="btn-hint" type="button">HINT</button>
+    <button id="btn-sfx" type="button">SFX ON</button>
+    <button id="btn-music" type="button">MUSIC ON</button>
+    <button id="btn-menu" type="button">MENU</button>
+  </footer>
+  <div id="overlay" class="hidden">
+    <div id="screen-title" class="screen hidden">
+      <h1 id="logo">BEJEWEL</h1>
+      <p class="tagline">A BEJEWELED-STYLE PUZZLE</p>
+      <div class="menu-buttons">
+        <button class="big-btn" id="btn-classic" type="button">CLASSIC</button>
+        <button class="big-btn alt" id="btn-arcade" type="button">ARCADE<span class="sub">60 SECOND SCORE ATTACK</span></button>
+      </div>
+      <p class="help">SWAP ADJACENT GEMS TO MATCH 3+.<br>MATCH 4 &rarr; FLAME GEM &middot; L/T/+ &rarr; STAR GEM<br>MATCH 5 &rarr; HYPER CUBE &middot; MATCH 6+ &rarr; SUPERNOVA<br><br>SPECIALS FIRE WHEN SWAPPED WITH ANY GEM.</p>
+      <p class="bests">BEST &mdash; CLASSIC <span id="best-classic">0</span> &middot; ARCADE <span id="best-arcade">0</span></p>
+    </div>
+    <div id="screen-over" class="screen hidden">
+      <h2 id="over-title">TIME'S UP!</h2>
+      <div id="over-score-label">SCORE</div>
+      <div id="over-score">0</div>
+      <div id="over-best" class="hidden">NEW BEST!</div>
+      <div class="menu-buttons">
+        <button class="big-btn" id="btn-again" type="button">PLAY AGAIN</button>
+        <button class="big-btn alt" id="btn-title" type="button">MENU</button>
+      </div>
+    </div>
+    <div id="screen-paused" class="screen hidden">
+      <h2>PAUSED</h2>
+      <div class="menu-buttons">
+        <button class="big-btn" id="btn-resume" type="button">RESUME</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="./engine.js?v=20261206s"></script>
+<script src="./audio.js?v=20261206s"></script>
+<script src="./script.js?v=20261206s"></script>
+</body>
+</html>
