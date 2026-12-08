@@ -1,8 +1,8 @@
 # bejewel
 
 A bright arcade match-3 puzzle inspired by [Bejeweled 3](https://en.wikipedia.org/wiki/Bejeweled_3),
-built with vanilla JS + canvas. No frameworks, no build step, no audio or image assets —
-everything (graphics, sound, icons) is generated in code. Plays fully offline as a PWA.
+built with vanilla JS + canvas. No frameworks, no build step, no sound assets —
+all in-game graphics and audio are generated in code. Plays fully offline as a PWA.
 
 **Play:** https://jeffehobbs.github.io/bejewel/
 

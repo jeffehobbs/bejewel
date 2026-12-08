@@ -9,7 +9,7 @@
 
   var E = window.BejewelEngine;
   var AU = window.BejewelAudio;
-  var VER = '20261206s';
+  var VER = '20261208a';
 
   // ---------------------------------------------------------------- DOM
   function $(id) { return document.getElementById(id); }
