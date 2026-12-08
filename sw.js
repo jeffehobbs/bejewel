@@ -1,8 +1,8 @@
 /* bejewel service worker — app-shell precache + offline fallback */
 'use strict';
 
-var CACHE_NAME = 'bejewel-shell-20261208a';
-var TAG = '20261208a';
+var CACHE_NAME = 'bejewel-shell-20261208b';
+var TAG = '20261208b';
 
 var SHELL = [
   './',
