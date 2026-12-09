@@ -1,8 +1,8 @@
 /* bejewel service worker — app-shell precache + offline fallback */
 'use strict';
 
-var CACHE_NAME = 'bejewel-shell-20261208b';
-var TAG = '20261208b';
+var CACHE_NAME = 'bejewel-shell-20261209a';
+var TAG = '20261209a';
 
 var SHELL = [
   './',
@@ -11,6 +11,7 @@ var SHELL = [
   './engine.js?v=' + TAG,
   './audio.js?v=' + TAG,
   './script.js?v=' + TAG,
+  './highscores.js?v=' + TAG,
   './manifest.webmanifest',
   './icon-192.png?v=' + TAG,
   './icon-512.png?v=' + TAG,

@@ -1116,6 +1116,7 @@
       elOverScore.textContent = String(G.score);
       elOverBest.classList.toggle('hidden', !isBest);
       showScreen('over');
+      if (window.HighScores) HighScores.check('bejewel', G.score);
     }, 700);
   }
 
