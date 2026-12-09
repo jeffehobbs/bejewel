@@ -4,7 +4,8 @@
  * Canonical copy lives in the arcade-highscores worker project:
  *   Scripts/arcade-highscores/public/highscores.js
  * When you change it, copy it into every game folder that uses it:
- *   Scripts/tetris  Scripts/2048  Scripts/bejeweled  Scripts/bejewel
+ *   Scripts/tetris  Scripts/2048  Scripts/bejewel
+ *   Scripts/ark  Scripts/gala  Scripts/peg  Scripts/zum
  * (2048 and bejewel are PWAs — bump their service-worker cache versions
  *  after updating, see arcade-highscores/README.md.)
  *
@@ -36,8 +37,11 @@
   var TITLES = {
     tetris: 'TETRIS',
     '2048': '2048',
-    gemfall: 'GEMFALL',
     bejewel: 'BEJEWEL',
+    ark: 'ARK',
+    gala: 'GALA',
+    peg: 'PEG',
+    zum: 'ZUM',
   };
 
   // ----------------------------------------------------------- utilities
