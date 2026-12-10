@@ -1134,6 +1134,7 @@
   }
 
   function pauseGame() {
+    if (demoActive) return; // attract demo: never show the pause screen over the title
     if (!G.playing || G.over || G.paused) return;
     G.paused = true;
     showScreen('paused');
@@ -1193,6 +1194,67 @@
   btnMenu.addEventListener('click', function () { AU.play('click'); toTitle(); });
   btnHint.addEventListener('click', function () { unlockAudio(); showHintNow(); });
 
+  // ---------------------------------------------------------------- attract demo
+  // Self-playing classic-mode board behind the title screen while the
+  // high-score attract carousel runs. Any first input ends the demo.
+  var demoActive = false;
+  var demoTimer = null;
+  var offAttract = null;
+
+  function demoTick() {
+    if (!demoActive) return;
+    demoTimer = window.setTimeout(function () {
+      if (!demoActive) return;
+      try {
+        if (G.playing && !G.over && !G.paused && G.engine && !busy() && !G.seqRes) {
+          var moves = G.engine.findMoves();
+          if (moves && moves.length) {
+            var mv = moves[(Math.random() * moves.length) | 0];
+            G.selected = { r: mv.r1, c: mv.c1 }; // telegraph the choice
+            G.hintMove = mv;
+            window.setTimeout(function () {
+              if (!demoActive) return;
+              G.selected = null;
+              attemptSwap({ r: mv.r1, c: mv.c1 }, { r: mv.r2, c: mv.c2 });
+            }, 420);
+          }
+        }
+      } catch (e) { /* the demo must never break the page */ }
+      demoTick();
+    }, 650 + Math.random() * 550);
+  }
+
+  function startAttract() {
+    if (demoActive || !window.HighScores) return;
+    demoActive = true;
+    document.body.classList.add('attract');
+    startGame('classic'); // fresh engine; silent until first user gesture
+    showScreen('title');  // keep the title panel up over the running demo
+    HighScores.attract('bejewel', {
+      rules: [
+        'SWAP ADJACENT GEMS TO MATCH 3+',
+        'MATCH 4 \u2192 FLAME GEM \u00b7 L/T/+ \u2192 STAR GEM',
+        'MATCH 5 \u2192 HYPER CUBE \u00b7 6+ \u2192 SUPERNOVA',
+        'SPECIALS FIRE WHEN SWAPPED WITH ANY GEM',
+        'ARCADE MODE: 60 SECOND SCORE ATTACK',
+      ],
+      tagline: 'A BEJEWELED-STYLE PUZZLE',
+      prompt: 'CHOOSE A MODE TO PLAY',
+    });
+    offAttract = HighScores.onFirstInput(endAttract);
+    demoTick();
+  }
+
+  function endAttract() {
+    if (!demoActive) return;
+    demoActive = false;
+    if (demoTimer) { window.clearTimeout(demoTimer); demoTimer = null; }
+    if (offAttract) { offAttract(); offAttract = null; }
+    document.body.classList.remove('attract');
+    HighScores.attractStop();
+    toTitle();
+  }
+
   // ---------------------------------------------------------------- boot
   function boot() {
     G.best.classic = store.num('bejewel.best.classic', 0);
@@ -1203,6 +1265,7 @@
     resize();
     updateHud();
     showScreen('title');
+    startAttract();
     window.addEventListener('resize', resize);
     window.addEventListener('orientationchange', function () { window.setTimeout(resize, 150); });
     window.requestAnimationFrame(frame);
