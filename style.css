@@ -6,6 +6,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   background: #0b1030;
+  touch-action: manipulation; /* no double-tap zoom; pinch still allowed */
   overscroll-behavior: none;
 }
 
