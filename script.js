@@ -1243,7 +1243,7 @@
   function onAttractScreen(name) {
     if (name === 'demo') demoStart();
     else if (name === 'title') demoStop();
-    // scores/rules: the opaque component screen covers the game; demo already stopped
+    else showScreen(null); // scores/rules: hosted screen covers the stage — hide app-level overlay
   }
 
   function startAttract() {
@@ -1260,6 +1260,7 @@
       tagline: 'A BEJEWELED-STYLE PUZZLE',
       prompt: 'CHOOSE A MODE TO PLAY',
       ownTitle: true,
+      host: '#stage', // attract screens draw inside the game stage, not the viewport
       onScreen: onAttractScreen,
     });
     offAttract = HighScores.onFirstInput(endAttract);
