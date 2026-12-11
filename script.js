@@ -1194,12 +1194,14 @@
   btnMenu.addEventListener('click', function () { AU.play('click'); toTitle(); });
   btnHint.addEventListener('click', function () { unlockAudio(); showHintNow(); });
 
-  // ---------------------------------------------------------------- attract demo
-  // Self-playing classic-mode board behind the title screen while the
-  // high-score attract carousel runs. Any first input ends the demo.
+  // ---------------------------------------------------------------- attract mode
+  // Sequential screens: title (own overlay) → scores → rules → demo, looping.
+  // During the 'demo' screen a self-playing classic-mode board runs while the
+  // component hides its own screens. Any first input ends attract.
   var demoActive = false;
   var demoTimer = null;
   var offAttract = null;
+  var attractLive = false;
 
   function demoTick() {
     if (!demoActive) return;
@@ -1224,12 +1226,29 @@
     }, 650 + Math.random() * 550);
   }
 
-  function startAttract() {
-    if (demoActive || !window.HighScores) return;
+  function demoStart() {
+    if (demoActive) return;
     demoActive = true;
-    document.body.classList.add('attract');
     startGame('classic'); // fresh engine; silent until first user gesture
-    showScreen('title');  // keep the title panel up over the running demo
+    showScreen(null);     // the demo board plays behind the component's demo screen
+    demoTick();
+  }
+
+  function demoStop() {
+    demoActive = false;
+    if (demoTimer) { window.clearTimeout(demoTimer); demoTimer = null; }
+    toTitle(); // idempotent — safe even if the demo never ran
+  }
+
+  function onAttractScreen(name) {
+    if (name === 'demo') demoStart();
+    else if (name === 'title') demoStop();
+    // scores/rules: the opaque component screen covers the game; demo already stopped
+  }
+
+  function startAttract() {
+    if (attractLive || !window.HighScores) return;
+    attractLive = true;
     HighScores.attract('bejewel', {
       rules: [
         'SWAP ADJACENT GEMS TO MATCH 3+',
@@ -1240,19 +1259,18 @@
       ],
       tagline: 'A BEJEWELED-STYLE PUZZLE',
       prompt: 'CHOOSE A MODE TO PLAY',
+      ownTitle: true,
+      onScreen: onAttractScreen,
     });
     offAttract = HighScores.onFirstInput(endAttract);
-    demoTick();
   }
 
   function endAttract() {
-    if (!demoActive) return;
-    demoActive = false;
-    if (demoTimer) { window.clearTimeout(demoTimer); demoTimer = null; }
+    if (!attractLive) return;
+    attractLive = false;
     if (offAttract) { offAttract(); offAttract = null; }
-    document.body.classList.remove('attract');
     HighScores.attractStop();
-    toTitle();
+    demoStop();
   }
 
   // ---------------------------------------------------------------- boot
